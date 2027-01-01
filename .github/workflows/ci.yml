@@ -97,12 +97,12 @@ jobs:
       HML_ALLOWED_CIDR_BLOCKS: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_ALLOWED_CIDR_BLOCKS || '' }}
       PROD_ALLOWED_SECURITY_GROUP_IDS: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'prod' && vars.PROD_ALLOWED_SECURITY_GROUP_IDS || '' }}
       PROD_LAMBDA_SECURITY_GROUP_IDS: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'prod' && vars.PROD_LAMBDA_SECURITY_GROUP_IDS || '' }}
-      ALARM_CPU_THRESHOLD: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_ALARM_CPU_THRESHOLD || vars.PROD_ALARM_CPU_THRESHOLD }}
-      ALARM_FREE_STORAGE_THRESHOLD_BYTES: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_ALARM_FREE_STORAGE_THRESHOLD_BYTES || vars.PROD_ALARM_FREE_STORAGE_THRESHOLD_BYTES }}
-      ALARM_CONNECTIONS_THRESHOLD: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_ALARM_CONNECTIONS_THRESHOLD || vars.PROD_ALARM_CONNECTIONS_THRESHOLD }}
-      ALARM_ACTIONS: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && secrets.HML_ALARM_ACTIONS || secrets.PROD_ALARM_ACTIONS }}
-      ALARM_OK_ACTIONS: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && secrets.HML_ALARM_OK_ACTIONS || secrets.PROD_ALARM_OK_ACTIONS }}
-      FINAL_SNAPSHOT_REVISION: ${{ (inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_FINAL_SNAPSHOT_REVISION || vars.PROD_FINAL_SNAPSHOT_REVISION }}
+      ALARM_CPU_THRESHOLD: ${{ ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_ALARM_CPU_THRESHOLD) || ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'prod' && vars.PROD_ALARM_CPU_THRESHOLD) || '' }}
+      ALARM_FREE_STORAGE_THRESHOLD_BYTES: ${{ ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_ALARM_FREE_STORAGE_THRESHOLD_BYTES) || ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'prod' && vars.PROD_ALARM_FREE_STORAGE_THRESHOLD_BYTES) || '' }}
+      ALARM_CONNECTIONS_THRESHOLD: ${{ ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_ALARM_CONNECTIONS_THRESHOLD) || ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'prod' && vars.PROD_ALARM_CONNECTIONS_THRESHOLD) || '' }}
+      ALARM_ACTIONS: ${{ ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && secrets.HML_ALARM_ACTIONS) || ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'prod' && secrets.PROD_ALARM_ACTIONS) || '' }}
+      ALARM_OK_ACTIONS: ${{ ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && secrets.HML_ALARM_OK_ACTIONS) || ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'prod' && secrets.PROD_ALARM_OK_ACTIONS) || '' }}
+      FINAL_SNAPSHOT_REVISION: ${{ ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'hml' && vars.HML_FINAL_SNAPSHOT_REVISION) || ((inputs.environment || (github.ref_name == 'main' && 'prod' || 'hml')) == 'prod' && vars.PROD_FINAL_SNAPSHOT_REVISION) || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
